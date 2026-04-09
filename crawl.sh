@@ -9,6 +9,19 @@ REPO=""
 OUT=""
 THRESH=""
 
+# --- Requirements check ---
+for cmd in gh jq; do
+  if ! command -v "$cmd" &> /dev/null; then
+    echo "Error: '$cmd' is not installed. Please install it first." >&2
+    exit 1
+  fi
+done
+
+if ! gh auth status &> /dev/null; then
+  echo "Error: Not logged into GitHub CLI. Please run 'gh auth login'." >&2
+  exit 1
+fi
+
 # --- Parse args ---
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -66,7 +79,7 @@ if [ -z "$REPO" ]; then
 fi
 
 if [ -z "$OUT" ]; then
-  default_out="docs/dependabot/alerts.md"
+  default_out="alerts.md"
   if is_interactive; then
     printf "Output file [%s]: " "$default_out"
     read -r OUT
@@ -117,8 +130,7 @@ trap 'rm -f "$TMPRAW" "$TMPALERTS"' EXIT
 
 gh api "repos/$REPO/dependabot/alerts?per_page=100" \
   --paginate \
-  -H "Accept: application/vnd.github+json" \
-  2>/dev/null > "$TMPRAW" || {
+  -H "Accept: application/vnd.github+json" > "$TMPRAW" || {
     echo "Error fetching alerts. Make sure 'gh auth login' is done and you have access to $REPO."
     exit 1
   }

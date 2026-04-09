@@ -20,6 +20,20 @@ You need at least `repo` scope. If prompted, select it during login. You can ver
 gh auth status
 ```
 
+### Enable Dependabot Alerts
+
+The repository must have Dependabot security alerts enabled for this script to work. 
+
+**Via GitHub UI:**
+1. Navigate to your repository on GitHub.
+2. Click **Settings** > **Code security and analysis**.
+3. Click **Enable** next to **Dependabot alerts**.
+
+**Via Terminal:**
+```bash
+gh api -X PUT /repos/OWNER/REPO/vulnerability-alerts
+```
+
 ## Usage
 
 ### Interactive mode
@@ -27,12 +41,12 @@ gh auth status
 Just run the script with no arguments -- it will prompt you for everything:
 
 ```bash
-./docs/dependabot/crawl.sh
+./crawl.sh
 ```
 
 ```
 GitHub repo [bitsandtea/web3wizz]:      # auto-detected from git remote, press Enter to accept
-Output file [docs/dependabot/alerts.md]: # press Enter for default
+Output file [alerts.md]: # press Enter for default
 Severity threshold (low/medium/high/critical) [all]: medium
 ```
 
@@ -41,7 +55,7 @@ Severity threshold (low/medium/high/critical) [all]: medium
 Pass all options as flags:
 
 ```bash
-./docs/dependabot/crawl.sh --repo owner/repo --out path/to/output.md --thresh medium
+./crawl.sh --repo owner/repo --out path/to/output.md --thresh medium
 ```
 
 ### Options
@@ -49,7 +63,7 @@ Pass all options as flags:
 | Flag | Description | Default |
 |------|-------------|---------|
 | `--repo` | GitHub repo (`owner/repo`) | Detected from `git remote` |
-| `--out` | Output Markdown file path | `docs/dependabot/alerts.md` |
+| `--out` | Output Markdown file path | `alerts.md` |
 | `--thresh` | Minimum severity level | all (no filter) |
 | `-h`, `--help` | Show help | |
 
@@ -68,13 +82,13 @@ The `--thresh` flag filters alerts to only include the specified severity **and 
 
 ```bash
 # All alerts for current repo
-./docs/dependabot/crawl.sh
+./crawl.sh
 
 # Only high and critical, custom output
-./docs/dependabot/crawl.sh --thresh high --out reports/security.md
+./crawl.sh --thresh high --out reports/security.md
 
 # Different repo entirely
-./docs/dependabot/crawl.sh --repo facebook/react --out react-alerts.md --thresh medium
+./crawl.sh --repo facebook/react --out react-alerts.md --thresh medium
 ```
 
 ## Output

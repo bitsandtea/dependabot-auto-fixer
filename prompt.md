@@ -4,7 +4,13 @@ Use this prompt with Claude Code to remediate dependabot alerts.
 
 ## Prerequisites
 
-1. Run the crawler first to generate a fresh `alerts.md`:
+1. Ensure you are logged into GitHub CLI:
+
+```bash
+gh auth login
+```
+
+2. Run the crawler first to generate a fresh `alerts.md`:
 
 ```bash
 ./crawl.sh --thresh medium
